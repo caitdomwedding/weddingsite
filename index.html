@@ -343,15 +343,19 @@
   </div>
 </section>
 
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown — Dom & Caitlin</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --olive-dark: #1a1a0a;
+    /* OLIVE THEME UPDATE */
+    --olive-dark: #232b1a;      /* Deep, dark forest olive */
+    --olive-mid: #3b472e;       /* Rich, mid-tone olive */
+    
     --sage-light: #b5c49e;
     --cream: #f5f0e8;
     --cream-dark: #ede5d4;
@@ -362,19 +366,26 @@
 
   .countdown-section {
     background: var(--olive-dark);
-    padding: 5rem 2rem;
+    padding: 0.75rem 2rem;
     text-align: center;
     position: relative;
     overflow: hidden;
   }
+
+  /* Distinct mid-olive checker pattern strip */
   .countdown-section::before {
     content: '';
     position: absolute;
     inset: 0;
     background-color: var(--olive-dark);
-    background-image: repeating-conic-gradient(#d4ca7a 0% 25%, #b8aa55 0% 50%);
-    background-size: 60px 60px;
-    opacity: 0.03;
+    background-image: 
+      linear-gradient(45deg, var(--olive-mid) 25%, transparent 25%), 
+      linear-gradient(-45deg, var(--olive-mid) 25%, transparent 25%), 
+      linear-gradient(45deg, transparent 75%, var(--olive-mid) 75%), 
+      linear-gradient(-45deg, transparent 75%, var(--olive-mid) 75%);
+    background-size: 40px 40px;
+    background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+    opacity: 0.4; /* Slightly higher opacity so the check pattern sits cleanly in the dark */
     pointer-events: none;
   }
 
@@ -385,33 +396,13 @@
     margin: 0 auto;
   }
 
-  .countdown-eyebrow {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 0.7rem;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: var(--sage-light);
-    opacity: 0.7;
-    margin-bottom: 1rem;
-  }
-
-  .countdown-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.6rem, 4vw, 2.4rem);
-    font-weight: 400;
-    color: var(--cream);
-    margin-bottom: 3rem;
-    line-height: 1.2;
-  }
-
   /* COUNTER BOXES */
   .countdown-grid {
     display: flex;
     justify-content: center;
     gap: 1.5rem;
     flex-wrap: wrap;
-    margin-bottom: 2.5rem;
+    margin-bottom: 0;
   }
 
   .countdown-unit {
@@ -439,7 +430,7 @@
 
   .ring-bg {
     fill: none;
-    stroke: rgba(181,196,158,0.1);
+    stroke: rgba(181,196,158,0.15);
     stroke-width: 2.5;
   }
 
@@ -474,12 +465,12 @@
 
   .countdown-label {
     font-family: 'Jost', sans-serif;
-    font-weight: 200;
+    font-weight: 300;
     font-size: 0.62rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: var(--sand);
-    opacity: 0.65;
+    color: var(--cream-dark); /* Swapped slightly lighter for readability over dark olive */
+    opacity: 0.8;
   }
 
   /* Divider dots */
@@ -487,174 +478,6 @@
     font-family: 'Playfair Display', serif;
     font-size: 1.8rem;
     color: var(--sage-light);
-    opacity: 0.25;
-    align-self: center;
-    margin-bottom: 1.6rem;
-  }
-
-  /* Date line */
-  .countdown-date {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 0.75rem;
-    letter-spacing: 0.3em;
-    color: var(--sand);
-    opacity: 0.5;
-  }
-
-  /* Confetti message when 0 */
-  .its-today {
-    display: none;
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.6rem, 4vw, 2.8rem);
-    color: var(--gold-light);
-    animation: pulse 2s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.6; }
-  }
-
-  @media (max-width: 480px) {
-    .countdown-box { width: 78px; height: 78px; }
-    .countdown-number { font-size: 1.8rem; }
-    .countdown-grid { gap: 0.6rem; }
-    .countdown-sep { display: none; }
-  }
-</style>
-</head>
-<body style="margin:0;background:#1a1a0a;">
-
-<section class="countdown-section">
-  <div class="countdown-inner">
-    <div class="its-today" id="itsToday">Today is the day! 🎉</div>
-
-    <div class="countdown-grid" id="countdownGrid">
-
-      <!-- DAYS -->
-      <div class="countdown-unit">
-        <div class="countdown-box">
-          <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-            <circle class="ring-bg" cx="55" cy="55" r="48"/>
-            <circle class="ring-progress days" id="ringDays" cx="55" cy="55" r="48"
-              stroke-dasharray="301.59" stroke-dashoffset="0"/>
-          </svg>
-          <div class="countdown-number" id="numDays">000</div>
-        </div>
-        <div class="countdown-label">days</div>
-      </div>
-
-      <div class="countdown-sep">·</div>
-
-      <!-- HOURS -->
-      <div class="countdown-unit">
-        <div class="countdown-box">
-          <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-            <circle class="ring-bg" cx="55" cy="55" r="48"/>
-            <circle class="ring-progress hours" id="ringHours" cx="55" cy="55" r="48"
-              stroke-dasharray="301.59" stroke-dashoffset="0"/>
-          </svg>
-          <div class="countdown-number" id="numHours">00</div>
-        </div>
-        <div class="countdown-label">hours</div>
-      </div>
-
-      <div class="countdown-sep">·</div>
-
-      <!-- MINUTES -->
-      <div class="countdown-unit">
-        <div class="countdown-box">
-          <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-            <circle class="ring-bg" cx="55" cy="55" r="48"/>
-            <circle class="ring-progress mins" id="ringMins" cx="55" cy="55" r="48"
-              stroke-dasharray="301.59" stroke-dashoffset="0"/>
-          </svg>
-          <div class="countdown-number" id="numMins">00</div>
-        </div>
-        <div class="countdown-label">minutes</div>
-      </div>
-
-      <div class="countdown-sep">·</div>
-
-      <!-- SECONDS -->
-      <div class="countdown-unit">
-        <div class="countdown-box">
-          <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-            <circle class="ring-bg" cx="55" cy="55" r="48"/>
-            <circle class="ring-progress secs" id="ringSecs" cx="55" cy="55" r="48"
-              stroke-dasharray="301.59" stroke-dashoffset="0"/>
-          </svg>
-          <div class="countdown-number" id="numSecs">00</div>
-        </div>
-        <div class="countdown-label">seconds</div>
-      </div>
-
-    </div>
-</section>
-
-<script>
-  const WEDDING = new Date('2027-01-05T15:30:00+13:00'); // 3:30pm NZDT
-  const CIRC = 301.59; // 2 * PI * 48
-
-  function pad(n, len = 2) {
-    return String(n).padStart(len, '0');
-  }
-
-  function setRing(el, value, max) {
-    const pct = Math.max(0, Math.min(1, value / max));
-    el.style.strokeDashoffset = CIRC * (1 - pct);
-  }
-
-  function flashNumber(el) {
-    el.classList.add('flip');
-    setTimeout(() => el.classList.remove('flip'), 200);
-  }
-
-  let prevSecs = -1;
-  let prevMins = -1;
-  let prevHours = -1;
-  let prevDays = -1;
-
-  function tick() {
-    const now = new Date();
-    const diff = WEDDING - now;
-
-    if (diff <= 0) {
-      document.getElementById('countdownGrid').style.display = 'none';
-      document.getElementById('countdownTitle').style.display = 'none';
-      document.getElementById('itsToday').style.display = 'block';
-      return;
-    }
-
-    const totalDays  = Math.floor(diff / 86400000);
-    const hours      = Math.floor((diff % 86400000) / 3600000);
-    const mins       = Math.floor((diff % 3600000)  / 60000);
-    const secs       = Math.floor((diff % 60000)    / 1000);
-
-    // Numbers
-    const nD = document.getElementById('numDays');
-    const nH = document.getElementById('numHours');
-    const nM = document.getElementById('numMins');
-    const nS = document.getElementById('numSecs');
-
-    if (secs  !== prevSecs)  { nS.textContent = pad(secs);       flashNumber(nS); prevSecs = secs; }
-    if (mins  !== prevMins)  { nM.textContent = pad(mins);       flashNumber(nM); prevMins = mins; }
-    if (hours !== prevHours) { nH.textContent = pad(hours);      flashNumber(nH); prevHours = hours; }
-    if (totalDays !== prevDays) { nD.textContent = pad(totalDays, 3); flashNumber(nD); prevDays = totalDays; }
-
-    // Rings — max values for each unit
-    setRing(document.getElementById('ringDays'),  totalDays, 365);
-    setRing(document.getElementById('ringHours'), hours, 24);
-    setRing(document.getElementById('ringMins'),  mins, 60);
-    setRing(document.getElementById('ringSecs'),  secs, 60);
-  }
-
-  tick();
-  setInterval(tick, 1000);
-</script>
-
-</body>
-</html>
 
 <!-- VENUE -->
 <section class="venue-section" id="venue">
